@@ -1,0 +1,206 @@
+
+(function(){
+ /* 인증 마크 넣기 */
+ var CERTS=[["fss","금융감독원","등록업체","금융감독원 등록"],["kcaa","한국손해사정사회","정회원","한국손해사정사회 정회원"],["fisk","한국화재감식학회","한국화재감식학회 정회원","한국화재감식학회 정회원"]];
+ /* 위쪽: 한 줄 글자로만 */
+ document.querySelectorAll('[data-certs]').forEach(function(box){
+  box.className='cline rv';
+  var h=document.createElement('span');h.className='cl-h';h.textContent='공식 인증';box.appendChild(h);
+  CERTS.forEach(function(c){
+   var sp=document.createElement('span');sp.className='cl-i';
+   sp.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+   sp.appendChild(document.createTextNode(c[3]));box.appendChild(sp);
+  });
+ });
+ /* 맨 아래: 로고 */
+ document.querySelectorAll('[data-certs-foot]').forEach(function(box){
+  CERTS.forEach(function(c){
+   var d=document.createElement('div');d.className='fc';
+   var im=document.createElement('img');im.src='https://cdn.jsdelivr.net/gh/chosbulmaeul/first-claim-assets@main/img/cert-'+c[0]+'.png';im.alt=c[1];im.className='fc-img fc-'+c[0];
+   var t=document.createElement('span');t.className='fc-t';t.textContent=c[2];
+   d.appendChild(im);d.appendChild(t);box.appendChild(d);
+  });
+ });
+ /* 지도 자리 그림 */
+ var mapSvg='<svg viewBox="0 0 600 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#DCE3EC" stroke-width="14" fill="none"><path d="M-20 90 L620 60"/><path d="M-20 210 L620 230"/><path d="M180 -20 L220 300"/><path d="M430 -20 L400 300"/></g><g stroke="#E6EBF2" stroke-width="6" fill="none"><path d="M-20 150 L620 145"/><path d="M90 -20 L110 300"/><path d="M520 -20 L530 300"/></g></svg>';
+ document.querySelectorAll('[data-map]').forEach(function(m){m.insertAdjacentHTML('afterbegin',mapSvg);});
+
+ var hd=document.getElementById('hd'),mbar=document.getElementById('mbar');
+ var PAGES={home:document.getElementById('p-home'),about:document.getElementById('p-about'),guide:document.getElementById('p-guide'),system:document.getElementById('p-system'),cases:document.getElementById('p-cases'),location:document.getElementById('p-location')};
+ var SECTIONS=['home','why','service','system','cases','contact'];
+
+ /* 스크롤하면 나타나기 */
+ var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');var c=e.target.querySelector('[data-count]');if(c)count(c);io.unobserve(e.target);}});
+ },{threshold:.15,rootMargin:'0px 0px -40px 0px'}):null;
+ function watch(root){
+  root.querySelectorAll('.rv').forEach(function(el){
+   if(io){el.classList.remove('in');io.observe(el);}else{el.classList.add('in');}
+  });
+ }
+ /* 숫자 올라가기 */
+ function count(el){
+  var to=+el.dataset.count,t0=null,dur=1600;
+  function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString('ko-KR');if(k<1)requestAnimationFrame(f);}
+  requestAnimationFrame(f);
+ }
+ /* 첫 화면 효과 다시 재생 */
+ function replay(root){
+  root.querySelectorAll('.kb,.line>span,.fadein').forEach(function(el){el.style.animationName='none';void el.offsetWidth;el.style.animationName='';});
+ }
+
+ /* 페이지 바꾸기 (메인 / 하위페이지) */
+ var curPage='';
+ /* 페이지별 검색 제목 (실제 제작 시 아임웹 SEO 설정에 같은 문구 입력) */
+ var TITLES={home:'경기 · 인천 · 서울 화재 손해사정 | 퍼스트 화재특종 손해사정',about:'회사소개 | 경기 · 인천 · 서울 화재 손해사정 퍼스트',guide:'손해사정 업무 안내 · 자주 묻는 질문 | 퍼스트 손해사정',system:'손해사정 업무 수행 시스템 | 퍼스트 화재특종 손해사정',cases:'화재 손해사정 수행 실적 39건 | 퍼스트 손해사정',location:'오시는 길 · 인천 본점 · 경기북부 지사 | 퍼스트 손해사정'};
+ function route(){
+  var h=(location.hash||'').replace('#','')||'home';
+  var page;
+  if(PAGES[h])page=h;
+  else if(['greet','team','strengths','network'].indexOf(h)>-1)page='about';
+  else if(document.getElementById(h)&&document.getElementById(h).closest('.page')){var pp=document.getElementById(h).closest('.page').id.replace('p-','');page=PAGES[pp]?pp:'home';}
+  else if(h==='contact')page=curPage||'home';
+  else page='home';
+  var changed=page!==curPage;
+  if(changed){
+   Object.keys(PAGES).forEach(function(k){PAGES[k].classList.toggle('show',k===page);});
+   hd.classList.toggle('solid',false);
+   hd.classList.toggle('ov',true);
+   curPage=page;
+   try{document.title=TITLES[page]||document.title;}catch(e){}
+   replay(PAGES[page]);
+   watch(PAGES[page]);
+   watch(document.getElementById('contact'));
+   window.scrollTo(0,0);
+  }
+  if(!PAGES[h]){
+   var el=document.getElementById(h);
+   if(el)setTimeout(function(){el.scrollIntoView({behavior:changed?'auto':'smooth'});},changed?80:0);
+  }else{window.scrollTo({top:0,behavior:changed?'auto':'smooth'});}
+  setCur(page==='home'?h:page);
+  closeMenu();
+ }
+ function setCur(k){document.querySelectorAll('.nav a').forEach(function(a){a.classList.toggle('cur',a.dataset.nav===k);});}
+ var soonT;
+ document.querySelectorAll('[data-soon]').forEach(function(a){a.addEventListener('click',function(){var n=document.getElementById('notice');n.classList.add('on');clearTimeout(soonT);soonT=setTimeout(function(){n.classList.remove('on');},2200);});});
+
+ /* 헤더 · 폰 하단 버튼 */
+ function onScroll(){
+  var y=window.scrollY;
+  hd.classList.toggle('on',y>40);
+  mbar.classList.toggle('on',y>300);
+ }
+ window.addEventListener('scroll',onScroll,{passive:true});
+
+
+ /* PC 메가 메뉴 */
+ (function(){
+  var hdr=document.getElementById('hd'),mg=document.getElementById('mega'),nav=hdr.querySelector('.nav');
+  if(!mg||!nav)return;
+  var links=[].slice.call(nav.querySelectorAll('a')),cols=[].slice.call(mg.querySelectorAll('.mg-col')),tm;
+  function layout(){
+   var base=hdr.getBoundingClientRect().left,rs=links.map(function(a){return a.getBoundingClientRect();});
+   var gap=rs.length>1?rs[1].left-rs[0].right:40,maxN=0;
+   cols.forEach(function(c,i){
+    var l=i===0?rs[0].left-gap/2:(rs[i-1].right+rs[i].left)/2,r=i===rs.length-1?rs[i].right+gap/2:(rs[i].right+rs[i+1].left)/2;
+    c.style.left=(l-base)+'px';c.style.width=(r-l)+'px';maxN=Math.max(maxN,c.children.length);
+   });
+   mg.style.setProperty('--mgh',(44+maxN*35)+'px');
+  }
+  function open(k){if(innerWidth<1025)return;clearTimeout(tm);layout();hdr.classList.add('mg');mg.setAttribute('aria-hidden','false');hot(k);}
+  function close(){tm=setTimeout(function(){hdr.classList.remove('mg');mg.setAttribute('aria-hidden','true');hot(null);},120);}
+  function hot(k){links.forEach(function(a){a.classList.toggle('hot',a.dataset.nav===k);});cols.forEach(function(c){c.classList.toggle('hot',c.dataset.for===k);});}
+  links.forEach(function(a){a.addEventListener('mouseenter',function(){open(a.dataset.nav);});a.addEventListener('focus',function(){open(a.dataset.nav);});});
+  cols.forEach(function(c){c.addEventListener('mouseenter',function(){hot(c.dataset.for);});});
+  nav.addEventListener('mouseleave',close);mg.addEventListener('mouseleave',close);mg.addEventListener('mouseenter',function(){clearTimeout(tm);});
+  nav.addEventListener('mouseenter',function(){clearTimeout(tm);});
+  mg.addEventListener('click',function(e){if(e.target.closest('a')){hdr.classList.remove('mg');hot(null);}});
+  window.addEventListener('resize',function(){if(hdr.classList.contains('mg'))layout();});
+ })();
+
+ /* 수행 실적 사진 크게 보기 */
+ (function(){
+  var lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap'),items=[].slice.call(document.querySelectorAll('.cg-i')),cur=0;
+  if(!lb||!items.length)return;
+  function show(i){cur=(i+items.length)%items.length;var im=items[cur].querySelector('img');img.src=im.src;img.alt=im.alt;cap.textContent=(cur+1)+' / '+items.length+'  ·  '+im.alt;}
+  items.forEach(function(b,i){b.addEventListener('click',function(){show(i);lb.hidden=false;document.body.style.overflow='hidden';});});
+  function close(){lb.hidden=true;document.body.style.overflow='';}
+  document.getElementById('lbX').addEventListener('click',close);
+  document.getElementById('lbP').addEventListener('click',function(){show(cur-1);});
+  document.getElementById('lbN').addEventListener('click',function(){show(cur+1);});
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+  var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(cur+(d<0?1:-1));});
+ })();
+
+ /* 폰 첫 화면 바로가기 카드: 점 표시 + 자동 넘김 */
+ (function(){
+  var hq=document.getElementById('hq'),dots=document.querySelectorAll('#hqDots i');
+  if(!hq)return;
+  var cards=hq.querySelectorAll('.q'),idle=0,t;
+  function cur(){var w=cards[0].getBoundingClientRect().width+12;return Math.round(hq.scrollLeft/w);}
+  function mark(){var c=Math.min(cards.length-1,cur());dots.forEach(function(d,i){d.classList.toggle('on',i===c);});}
+  hq.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(mark,60);},{passive:true});
+  ['touchstart','pointerdown'].forEach(function(ev){hq.addEventListener(ev,function(){idle=Date.now();},{passive:true});});
+  setInterval(function(){
+   if(innerWidth>760||Date.now()-idle<6000||document.hidden)return;
+   if(hq.getBoundingClientRect().bottom<0)return;
+   var n=(cur()+1)%cards.length;hq.scrollTo({left:cards[n].offsetLeft-20,behavior:'smooth'});
+  },4000);
+ })();
+
+ /* 폰 메뉴: 항목 누르면 하위 메뉴 펼치기 (하나만 열림) */
+ (function(){
+  var gs=[].slice.call(document.querySelectorAll('#drawer .dg'));
+  gs.forEach(function(g){g.querySelector('.dg-h').addEventListener('click',function(){
+   var willOpen=!g.classList.contains('open');
+   gs.forEach(function(o){o.classList.remove('open');o.querySelector('.dg-h').setAttribute('aria-expanded','false');});
+   if(willOpen){g.classList.add('open');this.setAttribute('aria-expanded','true');}
+  });});
+  var dr=document.getElementById('drawer');
+  new MutationObserver(function(){document.documentElement.style.overflow=dr.classList.contains('open')?'hidden':'';}).observe(dr,{attributes:true,attributeFilter:['class']});
+ })();
+
+ /* 오시는 길: 주소 복사 */
+ document.querySelectorAll('.lo-copy').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.getAttribute('data-copy');
+  function ok(){b.textContent='복사했어요';b.classList.add('ok');setTimeout(function(){b.textContent='주소 복사';b.classList.remove('ok');},1800);}
+  try{navigator.clipboard.writeText(t).then(ok,function(){sel();});}catch(e){sel();}
+  function sel(){var r=document.createRange();r.selectNodeContents(b.previousElementSibling);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='주소를 길게 눌러 복사하세요';}
+ });});
+ /* 폰 메뉴 */
+ var dr=document.getElementById('drawer');
+ function closeMenu(){dr.classList.remove('open');dr.setAttribute('aria-hidden','true');}
+ document.getElementById('openMenu').addEventListener('click',function(){dr.classList.add('open');dr.setAttribute('aria-hidden','false');});
+ document.getElementById('closeMenu').addEventListener('click',closeMenu);
+ dr.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){if(a.getAttribute('href')===location.hash)route();closeMenu();});});
+ document.querySelectorAll('.nav a, .logo').forEach(function(a){a.addEventListener('click',function(){if(a.getAttribute('href')===location.hash)route();});});
+
+
+ /* 첫 화면 사진 넘기기 */
+ var sls=document.querySelectorAll('.sl'),slN=0,KW=['FIELD RECORD · 실제 조사 현장','ON-SITE INVESTIGATION','DAMAGE ASSESSMENT'];
+ var bar=document.getElementById('slBar'),no=document.getElementById('slNo'),kw=document.getElementById('slKw');
+ function runBar(){if(!bar)return;bar.classList.remove('run');void bar.offsetWidth;bar.classList.add('run');}
+ function nextSlide(){
+  sls[slN].classList.remove('on');slN=(slN+1)%sls.length;sls[slN].classList.add('on');
+  no.textContent='0'+(slN+1);kw.style.opacity=0;setTimeout(function(){kw.textContent=KW[slN];kw.style.opacity=1;},300);runBar();
+ }
+ if(sls.length){runBar();setInterval(nextSlide,6000);}
+
+ /* 4단계 줄이 보이면 차례로 불 켜기 */
+ var stp=document.querySelector('.steps');
+ if(stp){ if('IntersectionObserver' in window){ new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){stp.classList.add('go');o.disconnect();}});},{threshold:.4}).observe(stp);} else stp.classList.add('go'); }
+
+ /* 하는 일 넘기기 점 표시 */
+ var bg=document.querySelector('.bgrid'),bd=document.querySelector('.bdots');
+ if(bg&&bd){
+  var cards=bg.querySelectorAll('.bc');
+  cards.forEach(function(){bd.appendChild(document.createElement('i'));});
+  var dots=bd.querySelectorAll('i');
+  function upd(){var x=bg.scrollLeft,best=0,bd2=1e9;cards.forEach(function(c,i){var d=Math.abs(c.offsetLeft-bg.offsetLeft-x-20);if(d<bd2){bd2=d;best=i;}});dots.forEach(function(d,i){d.classList.toggle('on',i===best);});}
+  bg.addEventListener('scroll',function(){window.requestAnimationFrame(upd);},{passive:true});upd();
+ }
+ window.addEventListener('hashchange',route);
+ route(); onScroll();
+})();
