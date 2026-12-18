@@ -1620,3 +1620,7 @@
 #doz_body .fx-cg{grid-template-columns:repeat(3,1fr)!important;grid-auto-rows:auto!important;grid-auto-flow:row!important}
 #doz_body .fx-cg-i,#doz_body .fx-cg-i.fx-big{grid-column:auto!important;grid-row:auto!important;aspect-ratio:4/3;height:auto}
 @media (max-width:760px){#doz_body .fx-cg{gap:6px!important}#doz_body .fx-cg-i,#doz_body .fx-cg-i.fx-big{aspect-ratio:1/1;border-radius:8px}}
+/* ---------- 메인 흐르는 현장 사진: '33장 보기' 버튼을 사진 위가 아니라 아래 오른쪽으로 ---------- */
+#doz_body .fx-hmq{display:block}
+#doz_body .fx-hmq-l{position:static!important;display:block;width:fit-content;margin:18px max(40px,env(safe-area-inset-right,0px)) 0 auto}
+@media (max-width:760px){#doz_body .fx-hmq-l{margin:12px max(16px,env(safe-area-inset-right,0px)) 0 auto}}
