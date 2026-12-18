@@ -69,6 +69,19 @@
   function show(){img.classList.remove('fx-ld');img.classList.add('fx-li');}
   img.addEventListener('load',show,{once:true});img.addEventListener('error',show,{once:true});
  });
+ /* AI로 만든 연출 사진에 '연출 이미지' 표시 붙이기 (실제 구성원·현장 사진과 구분) */
+ (function(){
+  var AI=/\/img\/(hero|experts|consult|survey)\.jpg|20261218\/(4e662b6b3b648|7c563818f5318|5b743502f8196|32dc9f5ad4e0a|7e4310d4b364a|a289466a24ae5|cd92bcc8c7c84|53b7574bf4244)\.jpg/;
+  document.querySelectorAll('.fx-page img, #contact img').forEach(function(img){
+   var src=img.getAttribute('src')||'';
+   var pic=img.parentElement&&img.parentElement.tagName==='PICTURE'?img.parentElement:null;
+   if(!AI.test(src))return;
+   if(img.closest('.fx-q'))return; /* 첫 화면 작은 바로가기 아이콘은 제외 */
+   var box=(pic||img).parentElement;if(!box||box.querySelector(':scope > .fx-ai'))return;
+   if(getComputedStyle(box).position==='static')box.style.position='relative';
+   var t=document.createElement('span');t.className='fx-ai';t.textContent='연출 이미지';box.appendChild(t);
+  });
+ })();
  /* 숫자 올라가기 */
  function count(el){
   var to=+el.dataset.count,t0=null,dur=1600;
