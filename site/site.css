@@ -1610,7 +1610,7 @@
 /* ---------- PC: '하는 일' 작은 카드 글씨 키우고 잘 보이게 ---------- */
 @media (min-width:761px){
 #doz_body .fx-bento .fx-bc:not(.fx-big) h3{font-size:25px!important;line-height:1.3}
-#doz_body .fx-bento .fx-bc:not(.fx-big) .fx-t p:not(.fx-en):not(.fx-bn){font-size:15.5px!important;line-height:1.6;color:rgba(255,255,255,.94)!important;margin-top:8px}
+#doz_body .fx-bento .fx-bc:not(.fx-big) .fx-t p:not(.fx-en):not(.fx-bn):not(.fx-tags){font-size:15.5px!important;line-height:1.6;color:rgba(255,255,255,.94)!important;margin-top:8px}
 #doz_body .fx-bento .fx-bc:not(.fx-big) .fx-kick2,#doz_body .fx-bento .fx-bc:not(.fx-big) .fx-t>.fx-en{font-size:12px!important;letter-spacing:.14em}
 #doz_body .fx-bento .fx-bc:not(.fx-big) .fx-tags{font-size:14px!important}
 #doz_body .fx-bento .fx-bc .fx-sh{background:linear-gradient(180deg,rgba(9,17,36,.05) 20%,rgba(9,17,36,.55) 55%,rgba(9,17,36,.92) 100%)!important}
