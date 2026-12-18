@@ -1630,3 +1630,6 @@
 #doz_body [data-kmap] .fx-kmap{position:absolute;inset:0;z-index:3;overflow:hidden}
 #doz_body [data-kmap].fx-kon > img,#doz_body [data-kmap].fx-kon > .fx-mlabel{visibility:hidden}
 #doz_body [data-kmap] .fx-kmap .wrap_map,#doz_body [data-kmap] .fx-kmap .root_daum_roughmap{max-width:100%}
+
+/* 홈 오시는 길: 카드 폭을 제목 폭(1400px)에 맞춤 */
+@media (min-width:761px){#doz_body #loc .fx-offices{max-width:1400px;margin-left:auto;margin-right:auto}}
