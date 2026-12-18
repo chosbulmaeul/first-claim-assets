@@ -1624,3 +1624,9 @@
 #doz_body .fx-hmq{display:block}
 #doz_body .fx-hmq-l{position:static!important;display:block;width:fit-content;margin:18px max(40px,env(safe-area-inset-right,0px)) 0 auto}
 @media (max-width:760px){#doz_body .fx-hmq-l{margin:12px max(16px,env(safe-area-inset-right,0px)) 0 auto}}
+
+/* ---------- 카카오맵 ---------- */
+#doz_body [data-kmap]{position:relative}
+#doz_body [data-kmap] .fx-kmap{position:absolute;inset:0;z-index:3;overflow:hidden}
+#doz_body [data-kmap].fx-kon > img,#doz_body [data-kmap].fx-kon > .fx-mlabel{visibility:hidden}
+#doz_body [data-kmap] .fx-kmap .wrap_map,#doz_body [data-kmap] .fx-kmap .root_daum_roughmap{max-width:100%}

@@ -82,6 +82,36 @@
    var t=document.createElement('span');t.className='fx-ai';t.textContent='연출 이미지';box.appendChild(t);
   });
  })();
+ /* 카카오맵: 지도 칸이 화면에 가까워지면 진짜 지도를 불러와 붙이기 (못 불러오면 원래 지도 사진이 그대로 보여요) */
+ (function(){
+  var boxes=[].slice.call(document.querySelectorAll('[data-kmap]'));if(!boxes.length)return;
+  var waiting=[],loading=false;
+  function ready(){return window.daum&&daum.roughmap&&typeof daum.roughmap.Lander==='function';}
+  function load(cb){
+   if(ready())return cb();waiting.push(cb);if(loading)return;loading=true;
+   var ow=document.write;
+   document.write=function(h){var m=/src="([^"]+)"/.exec(h);if(!m)return;var s=document.createElement('script');s.charset='UTF-8';s.src=m[1];s.onload=function(){waiting.splice(0).forEach(function(f){try{f();}catch(e){}});};document.head.appendChild(s);};
+   var l=document.createElement('script');l.charset='UTF-8';l.src='https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js';
+   l.onload=function(){document.write=ow;if(ready())waiting.splice(0).forEach(function(f){try{f();}catch(e){}});};
+   l.onerror=function(){document.write=ow;};
+   document.head.appendChild(l);
+  }
+  function draw(box){
+   var w=Math.round(box.clientWidth),h=Math.round(box.clientHeight);if(w<50||h<50)return;
+   if(box._kw===w&&box._kh===h)return;box._kw=w;box._kh=h;
+   var p=box.getAttribute('data-kmap').split(':');
+   var c=document.getElementById('daumRoughmapContainer'+p[0]);
+   if(!c){c=document.createElement('div');c.id='daumRoughmapContainer'+p[0];c.className='root_daum_roughmap root_daum_roughmap_landing fx-kmap';box.appendChild(c);}
+   c.innerHTML='';
+   try{new daum.roughmap.Lander({timestamp:p[0],key:p[1],mapWidth:String(w),mapHeight:String(h)}).render();box.classList.add('fx-kon');}catch(e){}
+  }
+  function go(box){load(function(){draw(box);});}
+  if('IntersectionObserver' in window){
+   var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.target.clientWidth>50){go(e.target);}});},{rootMargin:'300px 0px'});
+   boxes.forEach(function(b){o.observe(b);});
+  }else boxes.forEach(go);
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(ready())boxes.forEach(function(b){if(b._kw)draw(b);});},400);});
+ })();
  /* 숫자 올라가기 */
  function count(el){
   var to=+el.dataset.count,t0=null,dur=1600;
