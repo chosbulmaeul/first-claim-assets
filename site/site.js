@@ -16,7 +16,7 @@
  document.querySelectorAll('[data-certs-foot]').forEach(function(box){
   CERTS.forEach(function(c){
    var d=document.createElement('div');d.className='fx-fc';
-   var im=document.createElement('img');im.src='https://cdn.jsdelivr.net/gh/chosbulmaeul/first-claim-assets@main/img/cert-'+c[0]+'.png';im.alt=c[1];im.className='fx-fc-img fx-fc-'+c[0];
+   var im=document.createElement('img');im.src='https://cdn.jsdelivr.net/gh/chosbulmaeul/first-claim-assets@e5db6c7/img/cert-'+c[0]+'.png';im.alt=c[1];im.className='fx-fc-img fx-fc-'+c[0];
    var t=document.createElement('span');t.className='fx-fc-t';t.textContent=c[2];
    d.appendChild(im);d.appendChild(t);box.appendChild(d);
   });
@@ -31,13 +31,39 @@
 
  /* 스크롤하면 나타나기 */
  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
-  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('fx-in');var c=e.target.querySelector('[data-count]');if(c)count(c);io.unobserve(e.target);}});
+  es.forEach(function(e){if(e.isIntersecting){reveal(e.target);var c=e.target.querySelector('[data-count]');if(c)count(c);io.unobserve(e.target);}});
  },{threshold:.15,rootMargin:'0px 0px -40px 0px'}):null;
  function watch(root){
   root.querySelectorAll('.fx-rv').forEach(function(el){
    if(io){el.classList.remove('fx-in');io.observe(el);}else{el.classList.add('fx-in');}
   });
  }
+
+ /* 사진이 다 준비된 다음에 나타나게 (최대 1초 기다림) */
+ function ready(img){
+  if(img.loading==='lazy')img.loading='eager';
+  if(img.complete&&img.naturalWidth)return img.decode?img.decode().catch(function(){}):Promise.resolve();
+  return new Promise(function(r){img.addEventListener('load',function(){(img.decode?img.decode().catch(function(){}):Promise.resolve()).then(r);},{once:true});img.addEventListener('error',r,{once:true});});
+ }
+ function reveal(el){
+  var imgs=[].slice.call(el.querySelectorAll('img'));
+  if(!imgs.length){el.classList.add('fx-in');return;}
+  var done=false;function go(){if(done)return;done=true;el.classList.add('fx-in');}
+  Promise.all(imgs.map(ready)).then(go);setTimeout(go,1000);
+ }
+ /* 화면에 닿기 전에 미리 사진 불러오기 */
+ if('IntersectionObserver' in window){
+  var pre=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(e.target.loading==='lazy')e.target.loading='eager';pre.unobserve(e.target);}});},{rootMargin:'900px 0px'});
+  document.querySelectorAll('._widget_data img[loading="lazy"], .fx-page img[loading="lazy"]').forEach(function(i){pre.observe(i);});
+ }
+ /* 늦게 도착한 사진은 툭 튀지 않고 부드럽게 나타나기 */
+ document.querySelectorAll('.fx-page img, #hd img, .fx-drawer img').forEach(function(img){
+  if(img.complete&&img.naturalWidth)return;
+  if(img.closest('.fx-sl')||img.classList.contains('fx-kb'))return;
+  img.classList.add('fx-ld');
+  function show(){img.classList.remove('fx-ld');img.classList.add('fx-li');}
+  img.addEventListener('load',show,{once:true});img.addEventListener('error',show,{once:true});
+ });
  /* 숫자 올라가기 */
  function count(el){
   var to=+el.dataset.count,t0=null,dur=1600;
@@ -183,8 +209,8 @@
  var bar=document.getElementById('slBar'),no=document.getElementById('slNo'),kw=document.getElementById('slKw');
  function runBar(){if(!bar)return;bar.classList.remove('fx-run');void bar.offsetWidth;bar.classList.add('fx-run');}
  function nextSlide(){
-  sls[slN].classList.remove('fx-on');slN=(slN+1)%sls.length;sls[slN].classList.add('fx-on');
-  no.textContent='0'+(slN+1);kw.style.opacity=0;setTimeout(function(){kw.textContent=KW[slN];kw.style.opacity=1;},300);runBar();
+  var nx=(slN+1)%sls.length,ni=sls[nx].querySelector('img');(ni?ready(ni):Promise.resolve()).then(function(){sls[slN].classList.remove('fx-on');slN=nx;sls[slN].classList.add('fx-on');
+  no.textContent='0'+(slN+1);kw.style.opacity=0;setTimeout(function(){kw.textContent=KW[slN];kw.style.opacity=1;},300);runBar();});
  }
  if(sls.length){runBar();setInterval(nextSlide,6000);}
 

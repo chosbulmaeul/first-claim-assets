@@ -1588,3 +1588,11 @@
 #doz_body .fx-dr-cta.fx-kk{box-shadow:0 14px 30px rgba(47,107,255,.35)!important}
 #doz_header_wrap,#doz_footer_wrap{display:none!important}
 #doz_body ._widget_data{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:normal;letter-spacing:normal;word-break:keep-all;-webkit-font-smoothing:antialiased}
+
+/* ---------- 사진 부드럽게: 늦게 온 사진 서서히, 첫 화면 넘김 매끄럽게 ---------- */
+#doz_body img.fx-ld{opacity:0}
+#doz_body img.fx-li{animation:imgin .7s ease both}
+@keyframes imgin{from{opacity:0}to{opacity:1}}
+#doz_body .fx-sl{will-change:opacity}
+#doz_body .fx-sl img,#doz_body img.fx-kb{will-change:transform;backface-visibility:hidden}
+#doz_body .fx-zoom img{background:#e9edf2}
