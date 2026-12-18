@@ -1604,3 +1604,6 @@
 #doz_body .fx-ai{position:absolute;right:10px;bottom:10px;z-index:4;padding:3px 8px;border-radius:999px;background:rgba(9,17,36,.55);color:rgba(255,255,255,.85);font-size:10.5px;line-height:1.3;letter-spacing:0;font-weight:500;pointer-events:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 #doz_body .fx-ft-ai{opacity:.75;font-size:12px}
 #doz_body .fx-sl > .fx-ai,#doz_body .fx-ab-hero > .fx-ai{bottom:auto;top:92px;right:max(20px,env(safe-area-inset-right,0px))}
+/* 연출 이미지 표시: 더 작게 (폰 글자 키움 설정에서도 작게 유지) */
+#doz_body .fx-ai{font-size:9px;padding:2px 6px;right:8px;bottom:8px;font-weight:400;color:rgba(255,255,255,.7);background:rgba(9,17,36,.4);-webkit-text-size-adjust:none;text-size-adjust:none;letter-spacing:-.01em}
+@media (max-width:760px){#doz_body .fx-ai{font-size:8px;padding:1px 5px;right:6px;bottom:6px}}
