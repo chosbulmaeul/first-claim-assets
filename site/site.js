@@ -53,8 +53,10 @@
  }
  /* 화면에 닿기 전에 미리 사진 불러오기 */
  if('IntersectionObserver' in window){
-  var pre=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(e.target.loading==='lazy')e.target.loading='eager';pre.unobserve(e.target);}});},{rootMargin:'900px 0px'});
-  document.querySelectorAll('._widget_data img[loading="lazy"], .fx-page img[loading="lazy"]').forEach(function(i){pre.observe(i);});
+  /* 옆으로 흐르는 띠처럼 화면 밖에 숨은 사진도, 그 구역이 가까워지면 한꺼번에 불러오기 */
+  var pre=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('img[loading="lazy"]').forEach(function(i){i.loading='eager';});if(e.target.loading==='lazy')e.target.loading='eager';pre.unobserve(e.target);}});},{rootMargin:'900px 0px'});
+  var seen=[];
+  document.querySelectorAll('.fx-page img[loading="lazy"]').forEach(function(i){var box=i.closest('section,.fx-sec,.fx-hmq')||i;if(seen.indexOf(box)<0){seen.push(box);pre.observe(box);}});
  }
  /* 늦게 도착한 사진은 툭 튀지 않고 부드럽게 나타나기 */
  document.querySelectorAll('.fx-page img, #hd img, .fx-drawer img').forEach(function(img){
