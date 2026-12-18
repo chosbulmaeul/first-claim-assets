@@ -1607,3 +1607,12 @@
 /* 연출 이미지 표시: 더 작게 (폰 글자 키움 설정에서도 작게 유지) */
 #doz_body .fx-ai{font-size:9px;padding:2px 6px;right:8px;bottom:8px;font-weight:400;color:rgba(255,255,255,.7);background:rgba(9,17,36,.4);-webkit-text-size-adjust:none;text-size-adjust:none;letter-spacing:-.01em}
 @media (max-width:760px){#doz_body .fx-ai{font-size:8px;padding:1px 5px;right:6px;bottom:6px}}
+/* ---------- PC: '하는 일' 작은 카드 글씨 키우고 잘 보이게 ---------- */
+@media (min-width:761px){
+#doz_body .fx-bento .fx-bc:not(.fx-big) h3{font-size:25px!important;line-height:1.3}
+#doz_body .fx-bento .fx-bc:not(.fx-big) .fx-t p:not(.fx-en):not(.fx-bn){font-size:15.5px!important;line-height:1.6;color:rgba(255,255,255,.94)!important;margin-top:8px}
+#doz_body .fx-bento .fx-bc:not(.fx-big) .fx-kick2,#doz_body .fx-bento .fx-bc:not(.fx-big) .fx-t>.fx-en{font-size:12px!important;letter-spacing:.14em}
+#doz_body .fx-bento .fx-bc:not(.fx-big) .fx-tags{font-size:14px!important}
+#doz_body .fx-bento .fx-bc .fx-sh{background:linear-gradient(180deg,rgba(9,17,36,.05) 20%,rgba(9,17,36,.55) 55%,rgba(9,17,36,.92) 100%)!important}
+#doz_body .fx-bento .fx-bc .fx-t h3,#doz_body .fx-bento .fx-bc .fx-t p{text-shadow:0 1px 8px rgba(9,17,36,.45)}
+}
