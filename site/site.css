@@ -1596,3 +1596,6 @@
 #doz_body .fx-sl{will-change:opacity}
 #doz_body .fx-sl img,#doz_body img.fx-kb{will-change:transform;backface-visibility:hidden}
 #doz_body .fx-zoom img{background:#e9edf2}
+
+/* ---------- 폰: 옆으로 넘기는 카드에서 위아래로 밀어도 사진이 따라 내려가지 않게 ---------- */
+#doz_body .fx-bgrid,#doz_body .fx-hq,#doz_body .fx-ac-wrap{overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y}

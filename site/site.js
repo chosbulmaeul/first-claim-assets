@@ -46,6 +46,9 @@
   return new Promise(function(r){img.addEventListener('load',function(){(img.decode?img.decode().catch(function(){}):Promise.resolve()).then(r);},{once:true});img.addEventListener('error',r,{once:true});});
  }
  function reveal(el){
+  /* 옆으로 넘기는 카드 묶음: 하나가 보이면 옆 카드도 같이 나타나게 (안 그러면 화면 밖 카드가 아래로 밀린 채 남아요) */
+  var row=el.parentElement&&el.parentElement.closest('.fx-bgrid,.fx-hq,.fx-ac-wrap');
+  if(row&&!el._sib){row.querySelectorAll('.fx-rv').forEach(function(s){if(s!==el&&!s.classList.contains('fx-in')){s._sib=1;io&&io.unobserve(s);reveal(s);}});}
   var imgs=[].slice.call(el.querySelectorAll('img'));
   if(!imgs.length){el.classList.add('fx-in');return;}
   var done=false;function go(){if(done)return;done=true;el.classList.add('fx-in');}
