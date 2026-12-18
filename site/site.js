@@ -206,7 +206,7 @@
  document.getElementById('openMenu').addEventListener('click',function(){dr.classList.add('fx-open');dr.setAttribute('aria-hidden','false');});
  document.getElementById('closeMenu').addEventListener('click',closeMenu);
  dr.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){if(a.getAttribute('href')===location.hash)route();closeMenu();});});
- document.querySelectorAll('.fx-nav a, .fx-logo').forEach(function(a){a.addEventListener('click',function(){if(a.getAttribute('href')===location.hash)route();});});
+ document.querySelectorAll('.fx-nav a, .fx-logo, .fx-dr-logo').forEach(function(a){a.addEventListener('click',function(){if(a.getAttribute('href')===location.hash){route();var k=location.hash.slice(1);if(PAGES[k])window.scrollTo({top:0,behavior:'smooth'});}});});
 
 
  /* 첫 화면 사진 넘기기 */
@@ -233,5 +233,9 @@
   bg.addEventListener('scroll',function(){window.requestAnimationFrame(upd);},{passive:true});upd();
  }
  window.addEventListener('hashchange',route);
+ /* 아임웹의 '부드럽게 스크롤' 기능이 우리 '#' 링크(로고·홈 등)를 가로채지 못하게 막기 */
+ var wroot=document.querySelector('._widget_data');
+ if(wroot)wroot.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1)e.stopPropagation();});
+
  route(); onScroll();
 })();
