@@ -1581,3 +1581,7 @@ body{font-size:15px}
 .fx-kk:hover{background:#1f5af0!important}
 .fx-mbar .fx-mb-in .fx-mb-cta.fx-kk{background:linear-gradient(135deg,#3d7bff,#2457e6)!important;color:#fff!important;box-shadow:0 8px 20px rgba(47,107,255,.4)!important}
 .fx-dr-cta.fx-kk{box-shadow:0 14px 30px rgba(47,107,255,.35)!important}
+
+/* ---------- 아임웹 안에서 쓰기: 기본 머리말·꼬리말 숨기고 글꼴·줄간격 맞추기 ---------- */
+#doz_header_wrap,#doz_footer_wrap{display:none!important}
+._widget_data{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:normal;letter-spacing:normal;word-break:keep-all;-webkit-font-smoothing:antialiased}
