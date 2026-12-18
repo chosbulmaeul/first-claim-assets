@@ -1616,3 +1616,7 @@
 #doz_body .fx-bento .fx-bc .fx-sh{background:linear-gradient(180deg,rgba(9,17,36,.05) 20%,rgba(9,17,36,.55) 55%,rgba(9,17,36,.92) 100%)!important}
 #doz_body .fx-bento .fx-bc .fx-t h3,#doz_body .fx-bento .fx-bc .fx-t p{text-shadow:0 1px 8px rgba(9,17,36,.45)}
 }
+/* ---------- 수행 실적 '실제 조사 현장 기록': 같은 크기로 일렬 정렬 (33장 = 3칸 × 11줄) ---------- */
+#doz_body .fx-cg{grid-template-columns:repeat(3,1fr)!important;grid-auto-rows:auto!important;grid-auto-flow:row!important}
+#doz_body .fx-cg-i,#doz_body .fx-cg-i.fx-big{grid-column:auto!important;grid-row:auto!important;aspect-ratio:4/3;height:auto}
+@media (max-width:760px){#doz_body .fx-cg{gap:6px!important}#doz_body .fx-cg-i,#doz_body .fx-cg-i.fx-big{aspect-ratio:1/1;border-radius:8px}}
