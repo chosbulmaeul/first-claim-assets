@@ -1633,3 +1633,6 @@
 
 /* 홈 오시는 길: 카드 폭을 제목 폭(1400px)에 맞춤 */
 @media (min-width:761px){#doz_body #loc .fx-offices{max-width:1400px;margin-left:auto;margin-right:auto}}
+
+/* 제목 속 강조 글씨(fx-ac2)가 실적 표 스타일과 겹쳐 줄이 깨지던 것 막기 */
+#doz_body .fx-h2 .fx-ac2{display:inline!important;padding:0!important;color:#8fb2ff}
