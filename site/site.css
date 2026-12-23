@@ -1636,3 +1636,63 @@
 
 /* 제목 속 강조 글씨(fx-ac2)가 실적 표 스타일과 겹쳐 줄이 깨지던 것 막기 */
 #doz_body .fx-h2 .fx-ac2{display:inline!important;padding:0!important;color:#8fb2ff}
+
+/* ---------- 조직도: 구성원 사진 대신 (2026-12-23) ---------- */
+#doz_body .fx-org{max-width:980px;margin:56px auto 0}
+#doz_body .fx-org-top{position:relative;display:flex;justify-content:center;padding-bottom:64px}
+#doz_body .fx-org-top::after{content:"";position:absolute;left:50%;top:40px;bottom:0;width:2px;margin-left:-1px;background:#C5D3EE}
+#doz_body .fx-org-ceo{position:relative;z-index:1;width:148px;height:148px;border-radius:50%;background:var(--ac);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 10px #E3EBFD,0 18px 40px rgba(47,107,255,.25)}
+#doz_body .fx-org-ceo small{font-size:12px;letter-spacing:.2em;opacity:.75}
+#doz_body .fx-org-ceo b{font-size:26px;font-weight:800;margin-top:2px}
+#doz_body .fx-org-ptn{position:absolute;z-index:1;left:calc(50% + 72px);top:176px;background:#26303F;color:#fff;border-radius:12px;padding:14px 26px;text-align:center;line-height:1.4}
+#doz_body .fx-org-ptn::before{content:"";position:absolute;right:100%;top:50%;width:71px;height:2px;background:#C5D3EE}
+#doz_body .fx-org-ptn b{display:block;font-size:16px}
+#doz_body .fx-org-ptn span{font-size:13px;color:rgba(255,255,255,.7)}
+#doz_body .fx-org-top{align-items:flex-start;padding-bottom:132px}
+#doz_body .fx-org-depts{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-top:40px}
+#doz_body .fx-org-depts::before{content:"";position:absolute;top:0;left:calc((100% - 48px) / 6);right:calc((100% - 48px) / 6);height:2px;background:#C5D3EE}
+#doz_body .fx-org-d{position:relative}
+#doz_body .fx-org-d::before{content:"";position:absolute;left:50%;top:-40px;height:40px;width:2px;margin-left:-1px;background:#C5D3EE}
+#doz_body .fx-org-d b{display:block;background:#fff;border:1.5px solid var(--ac);color:var(--ac2);border-radius:12px;padding:18px 12px;text-align:center;font-size:17px;font-weight:800}
+#doz_body .fx-org-d.fx-main b{background:var(--ac);color:#fff}
+#doz_body .fx-org-d ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+#doz_body .fx-org-d li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;font-size:15px;color:var(--g2)}
+@media (max-width:760px){
+#doz_body .fx-org{margin-top:32px}
+#doz_body .fx-org-top{flex-direction:column;align-items:center;gap:18px;min-height:0;padding-bottom:28px}
+#doz_body .fx-org-top::after{top:60px}
+#doz_body .fx-org-ceo{width:116px;height:116px}
+#doz_body .fx-org-ceo b{font-size:22px}
+#doz_body .fx-org-ptn{position:relative;left:auto;top:auto;padding:12px 22px}
+#doz_body .fx-org-ptn::before{display:none}
+#doz_body .fx-org-depts{grid-template-columns:1fr;gap:12px;padding-top:0}
+#doz_body .fx-org-depts::before,#doz_body .fx-org-d::before{display:none}
+#doz_body .fx-org-d b{padding:15px 12px;font-size:16px}
+#doz_body .fx-org-d ul{grid-template-columns:1fr 1fr}
+}
+
+/* ---------- 5가지 장점: 특수조사팀 출신 항목 ---------- */
+#doz_body .fx-ar-ins .fx-ar-tx ul li b{color:var(--ac2);font-weight:800}
+#doz_body .fx-ar-aw{margin-top:22px;padding:18px 20px;border-radius:14px;background:var(--soft)}
+#doz_body .fx-ar-aw p{margin:0 0 10px;font-size:13px;font-weight:800;color:var(--g1);letter-spacing:-.01em}
+#doz_body .fx-ar-aw ul{list-style:none;margin:0!important;padding:0!important;display:flex;flex-wrap:wrap;gap:6px}
+#doz_body .fx-ar-aw li{margin:0!important;padding:6px 11px!important;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px!important;color:var(--g1)}
+#doz_body .fx-ar-aw li::before{display:none!important}
+
+/* ---------- 대표 실적: 400억 건을 넓은 카드로 ---------- */
+#doz_body .fx-cc-wide{grid-column:1/-1;display:grid!important;grid-template-columns:1.2fr 1fr 1.4fr;align-items:center;gap:24px;border-color:rgba(143,178,255,.45);background:rgba(47,107,255,.12)}
+#doz_body .fx-cc-wide .fx-cc-k span{color:#8FB2FF}
+#doz_body .fx-cc-wide .fx-cc-a{margin:0!important;order:0!important}
+#doz_body .fx-cc-wide .fx-cc-m{margin:0;padding:0 0 0 24px;border-top:0;border-left:1px solid rgba(255,255,255,.12)}
+@media (max-width:760px){
+#doz_body .fx-cc-wide{grid-template-columns:1fr;gap:6px}
+#doz_body .fx-cc-wide .fx-cc-a{order:-1!important}
+#doz_body .fx-cc-wide .fx-cc-m{padding:10px 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.12)}
+}
+
+/* ---------- 홈 오시는 길: 본점 한 곳만 남아 가로로 ---------- */
+@media (min-width:761px){
+#doz_body #loc .fx-of:only-child{display:grid;grid-template-columns:3fr 2fr}
+#doz_body #loc .fx-of:only-child .fx-map{height:100%;min-height:320px}
+#doz_body #loc .fx-of:only-child .fx-b{display:flex;flex-direction:column;justify-content:center;padding:36px}
+}
