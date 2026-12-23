@@ -1707,3 +1707,19 @@
 #doz_body #loc .fx-of:only-child .fx-map{height:100%;min-height:320px}
 #doz_body #loc .fx-of:only-child .fx-b{display:flex;flex-direction:column;justify-content:center;padding:36px}
 }
+
+/* ---------- 특수조사팀 출신: 홈 강조 띠 + 회사소개 문구 ---------- */
+#doz_body .fx-ins-q{font-weight:700;color:var(--ink)!important}
+#doz_body .fx-ar-ins .fx-ld b{color:var(--ink)}
+#doz_body .fx-ins-band{display:flex;align-items:center;gap:28px;margin:36px auto 0;max-width:1400px;padding:26px 34px;border-radius:18px;background:var(--navy);color:#fff;text-decoration:none;transition:transform .3s,box-shadow .3s}
+#doz_body .fx-ins-band:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(14,26,51,.25)}
+#doz_body .fx-ins-tag{flex:0 0 auto;padding:8px 14px;border-radius:999px;background:var(--ac);font-size:13px;font-weight:800;color:#fff}
+#doz_body .fx-ins-band p{flex:1 1 auto;margin:0;font-size:19px;font-weight:600;line-height:1.5;color:#fff;letter-spacing:-.01em}
+#doz_body .fx-ins-band p b{color:#8FB2FF}
+#doz_body .fx-ins-band .fx-pc-br{display:none}
+#doz_body .fx-ins-go{flex:0 0 auto;font-size:14px;font-weight:700;color:#8FB2FF}
+@media (max-width:760px){
+#doz_body .fx-ins-band{flex-direction:column;align-items:flex-start;gap:12px;padding:20px;margin-top:24px}
+#doz_body .fx-ins-band p{font-size:16px}
+}
+#doz_body .fx-ar-ins .fx-ld b.fx-ac{color:var(--ac)}
