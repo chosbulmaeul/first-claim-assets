@@ -1680,12 +1680,18 @@
 #doz_body .fx-ar-aw li::before{display:none!important}
 
 /* ---------- 대표 실적: 400억 건을 넓은 카드로 ---------- */
-#doz_body .fx-cc-wide{grid-column:1/-1;display:grid!important;grid-template-columns:1.2fr 1fr 1.4fr;align-items:center;gap:24px;border-color:rgba(143,178,255,.45);background:rgba(47,107,255,.12)}
+#doz_body .fx-cc-wide{grid-column:1/-1;display:grid!important;grid-template-columns:auto minmax(260px,360px) 1fr;grid-template-areas:"k m b" "a m b";align-items:center;column-gap:64px;row-gap:4px;border-color:rgba(143,178,255,.45);background:rgba(47,107,255,.12)}
+#doz_body .fx-cc-wide .fx-cc-k{grid-area:k}
 #doz_body .fx-cc-wide .fx-cc-k span{color:#8FB2FF}
-#doz_body .fx-cc-wide .fx-cc-a{margin:0!important;order:0!important}
+#doz_body .fx-cc-wide .fx-cc-m{grid-area:m}
+#doz_body .fx-cc-wide::after{content:"최대 규모 실적";grid-area:b;justify-self:end;align-self:center;padding:8px 16px;border-radius:999px;border:1px solid rgba(143,178,255,.5);color:#8FB2FF;font-size:13px;font-weight:700;letter-spacing:.02em}
+#doz_body .fx-cc-wide .fx-cc-a b{font-size:56px}
+#doz_body .fx-cc-wide .fx-cc-a{grid-area:a;margin:0!important;order:0!important}
 #doz_body .fx-cc-wide .fx-cc-m{margin:0;padding:0 0 0 24px;border-top:0;border-left:1px solid rgba(255,255,255,.12)}
 @media (max-width:760px){
-#doz_body .fx-cc-wide{grid-template-columns:1fr;gap:6px}
+#doz_body .fx-cc-wide{grid-template-columns:1fr;grid-template-areas:"a" "k" "m";gap:6px}
+#doz_body .fx-cc-wide::after{display:none}
+#doz_body .fx-cc-wide .fx-cc-a b{font-size:34px!important}
 #doz_body .fx-cc-wide .fx-cc-a{order:-1!important}
 #doz_body .fx-cc-wide .fx-cc-m{padding:10px 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.12)}
 }
