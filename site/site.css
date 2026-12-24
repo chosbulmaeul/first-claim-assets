@@ -1724,11 +1724,12 @@
 }
 #doz_body .fx-ar-ins .fx-ld b.fx-ac{color:var(--ac)}
 
-/* ---------- 인사말: 대표 사진 ---------- */
-#doz_body .fx-ceo-ph{margin:40px 0 0;max-width:340px}
-#doz_body .fx-ceo-ph img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;box-shadow:0 18px 40px rgba(14,26,51,.14)}
-#doz_body .fx-ceo-ph figcaption{margin-top:14px;font-size:14px;color:var(--g2)}
-#doz_body .fx-ceo-ph figcaption b{margin-left:4px;color:var(--ink);font-weight:700;letter-spacing:.12em}
+/* ---------- 인사말: 대표 사진 (대표 소개 상자 안, 이름·경력과 나란히) ---------- */
+#doz_body .fx-ceo{display:grid!important;grid-template-columns:150px minmax(0,1fr);grid-template-areas:"img n" "img c";column-gap:36px;row-gap:18px;align-items:start}
+#doz_body .fx-ceo-img{grid-area:img;align-self:center;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:12px;box-shadow:0 10px 24px rgba(14,26,51,.14)}
+#doz_body .fx-ceo-n{grid-area:n;align-self:end}
+#doz_body .fx-ceo-c{grid-area:c}
 @media (max-width:760px){
-#doz_body .fx-ceo-ph{margin-top:24px;max-width:240px}
+#doz_body .fx-ceo{grid-template-columns:96px minmax(0,1fr);grid-template-areas:"img n" "c c";column-gap:18px;align-items:center}
+#doz_body .fx-ceo-n{align-self:center}
 }
