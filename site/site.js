@@ -28,6 +28,9 @@
  var hd=document.getElementById('hd'),mbar=document.getElementById('mbar');
  var PAGES={home:document.getElementById('p-home'),about:document.getElementById('p-about'),guide:document.getElementById('p-guide'),system:document.getElementById('p-system'),cases:document.getElementById('p-cases'),location:document.getElementById('p-location')};
  var SECTIONS=['home','why','service','system','cases','contact'];
+ /* 메뉴별로 페이지(주소)를 나눈 뒤에는 페이지 하나만 들어 있음 → 그 페이지를 바로 보여주기 */
+ Object.keys(PAGES).forEach(function(k){if(!PAGES[k])delete PAGES[k];});
+ var ONE=Object.keys(PAGES).length===1?Object.keys(PAGES)[0]:null;
 
  /* 스크롤하면 나타나기 */
  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
@@ -126,11 +129,12 @@
  /* 페이지 바꾸기 (메인 / 하위페이지) */
  var curPage='';
  /* 페이지별 검색 제목 (실제 제작 시 아임웹 SEO 설정에 같은 문구 입력) */
- var TITLES={home:'경기 · 인천 · 서울 화재 손해사정 | 퍼스트 화재특종 손해사정',about:'회사소개 | 경기 · 인천 · 서울 화재 손해사정 퍼스트',guide:'손해사정 업무 안내 · 자주 묻는 질문 | 퍼스트 손해사정',system:'손해사정 업무 수행 시스템 | 퍼스트 화재특종 손해사정',cases:'화재 손해사정 수행 실적 40건 | 퍼스트 손해사정',location:'오시는 길 · 인천 본점 | 퍼스트 손해사정'};
+ var TITLES={home:'퍼스트 화재특종 손해사정 | 경기·인천·서울 화재 손해사정',about:'회사소개 | 퍼스트 화재특종 손해사정',guide:'손해사정 업무 안내·자주 묻는 질문 | 퍼스트 화재특종 손해사정',system:'업무 수행 시스템 | 퍼스트 화재특종 손해사정',cases:'화재 손해사정 수행 실적 | 퍼스트 화재특종 손해사정',location:'오시는 길 · 인천 본점 | 퍼스트 화재특종 손해사정'};
  function route(){
-  var h=(location.hash||'').replace('#','')||'home';
+  var h=(location.hash||'').replace('#','')||(ONE||'home');
   var page;
-  if(PAGES[h])page=h;
+  if(ONE)page=ONE;
+  else if(PAGES[h])page=h;
   else if(['greet','team','strengths','network'].indexOf(h)>-1)page='about';
   else if(document.getElementById(h)&&document.getElementById(h).closest('.fx-page')){var pp=document.getElementById(h).closest('.fx-page').id.replace('p-','');page=PAGES[pp]?pp:'home';}
   else if(h==='contact')page=curPage||'home';
@@ -147,7 +151,7 @@
    watch(document.getElementById('contact'));
    window.scrollTo(0,0);
   }
-  if(!PAGES[h]){
+  if(!PAGES[h]&&!(ONE&&!location.hash)){
    var el=document.getElementById(h);
    if(el)setTimeout(function(){el.scrollIntoView({behavior:changed?'auto':'smooth'});},changed?80:0);
   }else{window.scrollTo({top:0,behavior:changed?'auto':'smooth'});}
